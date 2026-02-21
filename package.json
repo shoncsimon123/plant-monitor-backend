@@ -1,0 +1,21 @@
+{
+  "name": "plant-stress-backend",
+  "version": "1.0.0",
+  "description": "Backend server and dashboard for ESP32 Plant Stress Monitor",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "esp32",
+    "iot",
+    "dashboard"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
