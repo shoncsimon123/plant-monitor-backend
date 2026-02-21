@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Stress Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fa-solid fa-leaf text-accent"></i> Plant Vitality System</h1>
+                <p>Real-time telemetry and stress analysis</p>
+            </div>
+            <div class="status-indicator">
+                <div class="pulse-dot active" id="connection-dot"></div>
+                <span id="connection-status">Awaiting Data...</span>
+             </div>
+        </header>
+
+        <div class="timestamp-container">
+            <i class="fa-regular fa-clock"></i> 
+            <span id="last-updated">Last Updated: --:--:--</span>
+        </div>
+
+        <div class="dashboard-grid">
+            
+            <!-- Soil Moisture Card -->
+            <div class="card glass" id="card-soilMoisture">
+                <div class="card-header">
+                    <div class="icon-wrapper"><i class="fa-solid fa-droplet"></i></div>
+                    <h3>Soil Moisture</h3>
+                    <span class="status-badge status-unknown" id="status-soilMoisture">--</span>
+                </div>
+                <div class="card-body">
+                    <div class="value-container">
+                        <span class="value" id="val-soilMoisture">--</span>
+                        <span class="unit">%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill" id="bar-soilMoisture" style="width: 0%;"></div>
+                    </div>
+                    <div class="range-labels">
+                        <span>Dry (0%)</span>
+                        <span>Wet (100%)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Light Level Card -->
+            <div class="card glass" id="card-lightLevel">
+                <div class="card-header">
+                    <div class="icon-wrapper"><i class="fa-solid fa-sun"></i></div>
+                    <h3>Light Intensity</h3>
+                    <span class="status-badge status-unknown" id="status-lightLevel">--</span>
+                </div>
+                <div class="card-body">
+                    <div class="value-container">
+                        <span class="value" id="val-lightLevel">--</span>
+                        <span class="unit">%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill" id="bar-lightLevel" style="width: 0%;"></div>
+                    </div>
+                    <div class="range-labels">
+                        <span>Dark (0%)</span>
+                        <span>Bright (100%)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ambient Temp Card -->
+            <div class="card glass" id="card-ambientTemp">
+                <div class="card-header">
+                    <div class="icon-wrapper"><i class="fa-solid fa-temperature-half"></i></div>
+                    <h3>Ambient Temp</h3>
+                    <span class="status-badge status-unknown" id="status-ambientTemp">--</span>
+                </div>
+                <div class="card-body">
+                    <div class="value-container">
+                        <span class="value" id="val-ambientTemp">--</span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill" id="bar-ambientTemp" style="width: 0%;"></div>
+                    </div>
+                    <div class="range-labels">
+                        <span>Cold (0°C)</span>
+                        <span>Hot (50°C)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canopy Temp Card -->
+            <div class="card glass" id="card-canopyTemp">
+                <div class="card-header">
+                    <div class="icon-wrapper"><i class="fa-solid fa-temperature-arrow-up"></i></div>
+                    <h3>Canopy Temp</h3>
+                    <span class="status-badge status-unknown" id="status-canopyTemp">--</span>
+                </div>
+                <div class="card-body">
+                    <div class="value-container">
+                        <span class="value" id="val-canopyTemp">--</span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill" id="bar-canopyTemp" style="width: 0%;"></div>
+                    </div>
+                    <div class="range-labels">
+                        <span>Cold (0°C)</span>
+                        <span>Hot (50°C)</span>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Humidity Card -->
+            <div class="card glass" id="card-humidity">
+                <div class="card-header">
+                    <div class="icon-wrapper"><i class="fa-solid fa-cloud-rain"></i></div>
+                    <h3>Relative Humidity</h3>
+                    <span class="status-badge status-unknown" id="status-humidity">--</span>
+                </div>
+                <div class="card-body">
+                    <div class="value-container">
+                        <span class="value" id="val-humidity">--</span>
+                        <span class="unit">%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill" id="bar-humidity" style="width: 0%;"></div>
+                    </div>
+                     <div class="range-labels">
+                        <span>Dry (0%)</span>
+                        <span>Humid (100%)</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Overall Health Status Summary (Span 2 columns if space) -->
+            <div class="card glass summary-card">
+                 <div class="summary-content">
+                    <h2>Overall Plant Status</h2>
+                    <h1 id="overall-status-text" class="text-gradient">Awaiting Data</h1>
+                    <p id="overall-status-desc">Connect ESP32 to begin receiving telemetry.</p>
+                 </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
