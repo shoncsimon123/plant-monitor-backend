@@ -8,7 +8,8 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+// Serve static files directly from the root directory (where index.html is on GitHub)
+app.use(express.static(__dirname));
 
 // Store the latest sensor data
 let latestSensorData = {
@@ -26,7 +27,7 @@ let clients = [];
 // Helper to determine status based on thresholds (matching ESP32 logic)
 function getStatus(metric, value) {
     if (value === null) return "Unknown";
-    switch(metric) {
+    switch (metric) {
         case 'soilMoisture': return value < 30 ? 'Deficient' : (value > 70 ? 'High' : 'Good');
         case 'lightLevel': return value < 20 ? 'Deficient' : (value > 80 ? 'High' : 'Good');
         case 'ambientTemp':
@@ -40,7 +41,7 @@ function getStatus(metric, value) {
 app.post('/api/sensor-data', (req, res) => {
     try {
         const data = req.body;
-        
+
         // Update latest data
         latestSensorData = {
             ...latestSensorData,
@@ -90,7 +91,7 @@ app.get('/api/stream', (req, res) => {
 
     // If we have data immediately available, send it so the UI populates right away
     if (latestSensorData.timestamp) {
-         const enrichedData = {
+        const enrichedData = {
             ...latestSensorData,
             status: {
                 soilMoisture: getStatus('soilMoisture', latestSensorData.soilMoisture),
